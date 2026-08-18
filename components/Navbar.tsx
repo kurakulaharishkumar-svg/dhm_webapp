@@ -64,7 +64,7 @@ export default function Navbar() {
                   textTransform: "uppercase",
                 }}
               >
-                TECHNOLOGIES
+                SOLUTIONS
               </span>
             </div>
           </Link>

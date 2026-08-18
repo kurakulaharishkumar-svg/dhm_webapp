@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "DHM Technologies – Building Intelligent Digital Solutions",
+  title: "DHM Solutions – Building Intelligent Digital Solutions",
   description:
-    "DHM Technologies helps startups and businesses grow with modern websites, applications and smart software solutions that drive real results.",
+    "DHM Solutions helps startups and businesses grow with modern websites, applications and smart software solutions that drive real results.",
   keywords: [
     "web development",
     "mobile app development",
@@ -13,9 +13,9 @@ export const metadata: Metadata = {
     "digital agency",
     "Hyderabad",
   ],
-  authors: [{ name: "DHM Technologies" }],
+  authors: [{ name: "DHM Solutions" }],
   openGraph: {
-    title: "DHM Technologies – Building Intelligent Digital Solutions",
+    title: "DHM Solutions – Building Intelligent Digital Solutions",
     description:
       "We help startups and businesses grow with modern websites, applications and smart software solutions.",
     type: "website",

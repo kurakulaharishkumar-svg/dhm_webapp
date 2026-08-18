@@ -189,7 +189,7 @@ export interface Testimonial {
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "DHM Technologies delivered an excellent solution that exceeded our expectations. Professional, creative and always supportive throughout the project.",
+      "DHM Solutions delivered an excellent solution that exceeded our expectations. Professional, creative and always supportive throughout the project.",
     author: "Rajesh Verma",
     role: "CEO, BuildCraft Construction",
   },

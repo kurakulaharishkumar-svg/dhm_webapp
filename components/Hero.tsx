@@ -186,7 +186,7 @@ export default function Hero() {
         >
           <Image
             src="/images/hero-office.png"
-            alt="DHM Technologies – Premium Technology Office"
+            alt="DHM Solutions – Premium Technology Office"
             fill
             priority
             className="object-cover object-center"

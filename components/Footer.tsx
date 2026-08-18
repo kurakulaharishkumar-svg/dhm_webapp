@@ -81,7 +81,7 @@ export default function Footer() {
                     textTransform: "uppercase",
                   }}
                 >
-                  TECHNOLOGIES
+                  SOLUTIONS
                 </span>
               </div>
             </Link>
@@ -202,7 +202,7 @@ export default function Footer() {
           style={{ maxWidth: "1260px" }}
         >
           <p style={{ fontSize: "12px", color: "#50555C" }}>
-            © 2025 DHM Technologies. All rights reserved.
+            © 2025 DHM Solutions. All rights reserved.
           </p>
         </div>
       </div>
