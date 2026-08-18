@@ -7,18 +7,21 @@ import Founders from "@/components/Founders";
 import Testimonials from "@/components/Testimonials";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
+import PremiumPage from "@/components/PremiumPage";
 
 export default function HomePage() {
   return (
     <main>
       <Navbar />
-      <Hero />
-      <Stats />
-      <Services />
-      <Projects />
-      <Founders />
-      <Testimonials />
-      <CTA />
+      <PremiumPage showHeroScene={false}>
+        <Hero />
+        <Stats />
+        <Services />
+        <Projects />
+        <Founders />
+        <Testimonials />
+        <CTA />
+      </PremiumPage>
       <Footer />
     </main>
   );

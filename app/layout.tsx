@@ -1,5 +1,21 @@
 import type { Metadata } from "next";
+import { DM_Sans, Libre_Bodoni } from "next/font/google";
 import "./globals.css";
+import MotionProvider from "@/components/MotionProvider";
+import CustomCursor from "@/components/CustomCursor";
+
+const libreBodoni = Libre_Bodoni({
+  subsets: ["latin"],
+  weight: "variable",
+  variable: "--font-libre-bodoni",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "DHM Solutions – Building Intelligent Digital Solutions",
@@ -11,7 +27,9 @@ export const metadata: Metadata = {
     "AI automation",
     "cloud solutions",
     "digital agency",
-    "Hyderabad",
+    "Vizianagaram",
+    "Andhra Pradesh",
+    "India",
   ],
   authors: [{ name: "DHM Solutions" }],
   openGraph: {
@@ -29,8 +47,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="h-full">
-      <body className="min-h-full flex flex-col antialiased">{children}</body>
+    <html lang="en" className={`h-full ${libreBodoni.variable} ${dmSans.variable}`}>
+      <body className="min-h-full flex flex-col antialiased">
+        <CustomCursor />
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }

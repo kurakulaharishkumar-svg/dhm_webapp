@@ -3,12 +3,19 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ChevronDown, ArrowRight, Menu, X } from "lucide-react";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { navLinks } from "@/lib/data";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeLink, setActiveLink] = useState("Home");
+  const { scrollYProgress } = useScroll();
+  const progressScaleX = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -34,7 +41,7 @@ export default function Navbar() {
           style={{ maxWidth: "1260px", padding: "0 32px" }}
         >
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 flex-shrink-0">
+          <Link href="/" scroll className="flex items-center gap-2.5 flex-shrink-0">
             <div
               className="flex items-center justify-center font-black text-xl"
               style={{
@@ -43,7 +50,7 @@ export default function Navbar() {
                 background: "#D6A126",
                 color: "#070A0D",
                 borderRadius: "6px",
-                fontFamily: "Inter, sans-serif",
+                fontFamily: "var(--font-libre-bodoni), Georgia, serif",
                 letterSpacing: "-0.02em",
               }}
             >
@@ -77,6 +84,7 @@ export default function Navbar() {
                 <Link
                   key={link.label}
                   href={link.href}
+                  scroll
                   onClick={() => setActiveLink(link.label)}
                   className="relative flex items-center gap-0.5 transition-colors duration-200"
                   style={{
@@ -112,6 +120,7 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center">
             <Link
               href="/contact"
+              scroll
               className="flex items-center gap-2 font-semibold transition-all duration-200 hover:brightness-110"
               style={{
                 background: "#D6A126",
@@ -137,10 +146,20 @@ export default function Navbar() {
           </button>
         </div>
       </nav>
+      <motion.div
+        className="fixed top-[69px] left-0 right-0 z-50 origin-left"
+        aria-hidden="true"
+        style={{ scaleX: progressScaleX, height: "1px", background: "linear-gradient(90deg, #B8891F, #F0C84A, #D6A126)" }}
+      />
 
       {/* Mobile Menu */}
+      <AnimatePresence>
       {mobileOpen && (
-        <div
+        <motion.div
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-0 z-40 lg:hidden flex flex-col"
           style={{
             background: "rgba(7,10,13,0.97)",
@@ -149,28 +168,36 @@ export default function Navbar() {
           }}
         >
           <div className="flex flex-col gap-1 px-6 py-4">
-            {navLinks.map((link) => (
-              <Link
+            {navLinks.map((link, index) => (
+              <motion.div
                 key={link.label}
-                href={link.href}
-                onClick={() => {
-                  setActiveLink(link.label);
-                  setMobileOpen(false);
-                }}
-                className="flex items-center justify-between py-3 border-b"
-                style={{
-                  borderColor: "rgba(255,255,255,0.06)",
-                  color: activeLink === link.label ? "#D6A126" : "#C5C9CE",
-                  fontSize: "15px",
-                  fontWeight: 500,
-                }}
+                initial={{ opacity: 0, x: -14 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: index * 0.045 }}
               >
-                {link.label}
-                {link.hasDropdown && <ChevronDown size={16} />}
-              </Link>
+                <Link
+                  href={link.href}
+                  scroll
+                  onClick={() => {
+                    setActiveLink(link.label);
+                    setMobileOpen(false);
+                  }}
+                  className="flex items-center justify-between py-3 border-b"
+                  style={{
+                    borderColor: "rgba(255,255,255,0.06)",
+                    color: activeLink === link.label ? "#D6A126" : "#C5C9CE",
+                    fontSize: "15px",
+                    fontWeight: 500,
+                  }}
+                >
+                  {link.label}
+                  {link.hasDropdown && <ChevronDown size={16} />}
+                </Link>
+              </motion.div>
             ))}
             <Link
               href="/contact"
+              scroll
               className="mt-4 flex items-center justify-center gap-2 font-semibold"
               style={{
                 background: "#D6A126",
@@ -183,8 +210,9 @@ export default function Navbar() {
               Get a Quote <ArrowRight size={16} />
             </Link>
           </div>
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </>
   );
 }
