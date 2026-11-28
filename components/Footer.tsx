@@ -1,274 +1,121 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import Link from "next/link";
-import {
-  Globe,
-  Hash,
-  AtSign,
-  ExternalLink,
-  Link2,
-  ArrowUp,
-} from "lucide-react";
-import {
-  footerQuickLinks,
-  footerServiceLinks,
-  footerCompanyLinks,
-  footerContactItems,
-} from "@/lib/data";
+import Image from "next/image";
+import { navLinks } from "@/lib/data";
 
-export default function Footer() {
-  const [showTop, setShowTop] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 400);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
-
+function LinkedInIcon() {
   return (
-    <footer
-      style={{
-        background: "#060809",
-        borderTop: "1px solid rgba(255,255,255,0.07)",
-      }}
-    >
-      {/* Main footer grid */}
-      <div
-        className="mx-auto"
-        style={{ maxWidth: "1260px", padding: "48px 32px 32px" }}
-      >
-        <div
-          className="grid"
-          style={{
-            gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))",
-            gap: "32px",
-          }}
-        >
-          {/* Column 1: Brand */}
-          <div style={{ gridColumn: "span 1" }}>
-            {/* Logo */}
-            <Link href="/" className="flex items-center gap-2 mb-4">
-              <div
-                style={{
-                  width: "32px",
-                  height: "32px",
-                  background: "#D6A126",
-                  color: "#070A0D",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  borderRadius: "5px",
-                  fontWeight: 900,
-                  fontSize: "16px",
-                }}
-              >
-                D
-              </div>
-              <div className="flex flex-col leading-none">
-                <span
-                  style={{ fontSize: "13px", fontWeight: 700, color: "#F5F5F5" }}
-                >
-                  DHM
-                </span>
-                <span
-                  style={{
-                    fontSize: "7px",
-                    color: "#9FA3A8",
-                    letterSpacing: "0.16em",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  SOLUTIONS
-                </span>
-              </div>
-            </Link>
-
-            <p
-              style={{
-                fontSize: "12px",
-                color: "#70757B",
-                lineHeight: 1.7,
-                marginBottom: "20px",
-              }}
-            >
-              We build intelligent digital solutions that empower businesses,
-              automate processes and accelerate growth.
-            </p>
-
-            {/* Social icons */}
-            <div className="flex items-center gap-3 flex-wrap">
-              {[
-                { icon: Globe, label: "Website", href: "#" },
-                { icon: Hash, label: "Instagram", href: "#" },
-                { icon: Link2, label: "LinkedIn", href: "#" },
-                { icon: AtSign, label: "Twitter", href: "#" },
-                { icon: ExternalLink, label: "GitHub", href: "#" },
-              ].map(({ icon: Icon, label, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  className="transition-all duration-200 hover:scale-110"
-                  style={{ color: "#70757B" }}
-                  onMouseEnter={(e) =>
-                    ((e.currentTarget as HTMLElement).style.color = "#D6A126")
-                  }
-                  onMouseLeave={(e) =>
-                    ((e.currentTarget as HTMLElement).style.color = "#70757B")
-                  }
-                >
-                  <Icon size={16} strokeWidth={1.6} />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Column 2: Quick Links */}
-          <FooterColumn title="Quick Links" links={footerQuickLinks} />
-
-          {/* Column 3: Services */}
-          <FooterColumn title="Services" links={footerServiceLinks} />
-
-          {/* Column 4: Company */}
-          <FooterColumn title="Company" links={footerCompanyLinks} />
-
-          {/* Column 5: Contact */}
-          <div>
-            <h4
-              className="font-semibold mb-4"
-              style={{ fontSize: "13px", color: "#F5F5F5" }}
-            >
-              Contact Us
-            </h4>
-            <ul className="flex flex-col gap-3">
-              {footerContactItems.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      className="flex items-start gap-2.5 group"
-                    >
-                      <Icon
-                        size={13}
-                        strokeWidth={1.8}
-                        className="flex-shrink-0 mt-0.5"
-                        style={{ color: "#D6A126" }}
-                      />
-                      <span
-                        style={{
-                          fontSize: "12px",
-                          color: "#70757B",
-                          lineHeight: 1.5,
-                          transition: "color 0.2s",
-                        }}
-                        onMouseEnter={(e) =>
-                          ((e.currentTarget as HTMLElement).style.color =
-                            "#9FA3A8")
-                        }
-                        onMouseLeave={(e) =>
-                          ((e.currentTarget as HTMLElement).style.color =
-                            "#70757B")
-                        }
-                      >
-                        {item.label}
-                      </span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      {/* Divider */}
-      <div
-        className="mx-auto"
-        style={{ maxWidth: "1260px", padding: "0 32px" }}
-      >
-        <div
-          style={{ height: "1px", background: "rgba(255,255,255,0.06)" }}
-        />
-      </div>
-
-      {/* Bottom bar */}
-      <div style={{ padding: "16px 32px" }}>
-        <div
-          className="mx-auto flex items-center justify-center"
-          style={{ maxWidth: "1260px" }}
-        >
-          <p style={{ fontSize: "12px", color: "#50555C" }}>
-            © 2025 DHM Solutions. All rights reserved.
-          </p>
-        </div>
-      </div>
-
-      {/* Back to top */}
-      {showTop && (
-        <button
-          onClick={scrollToTop}
-          aria-label="Back to top"
-          className="fixed bottom-6 right-6 flex items-center justify-center transition-all duration-300 hover:brightness-110 hover:scale-110"
-          style={{
-            width: "38px",
-            height: "38px",
-            background: "#D6A126",
-            color: "#070A0D",
-            borderRadius: "50%",
-            boxShadow: "0 4px 16px rgba(214,161,38,0.35)",
-            zIndex: 99,
-          }}
-        >
-          <ArrowUp size={16} strokeWidth={2.5} />
-        </button>
-      )}
-    </footer>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
   );
 }
 
-// ─── Reusable column component ─────────────────────────────────────────────
-
-function FooterColumn({
-  title,
-  links,
-}: {
-  title: string;
-  links: { label: string; href: string }[];
-}) {
+function GitHubIcon() {
   return (
-    <div>
-      <h4
-        className="font-semibold mb-4"
-        style={{ fontSize: "13px", color: "#F5F5F5" }}
-      >
-        {title}
-      </h4>
-      <ul className="flex flex-col gap-2.5">
-        {links.map((link) => (
-          <li key={link.label}>
-            <Link
-              href={link.href}
-              style={{
-                fontSize: "12px",
-                color: "#70757B",
-                transition: "color 0.2s",
-              }}
-              onMouseEnter={(e) =>
-                ((e.currentTarget as HTMLElement).style.color = "#9FA3A8")
-              }
-              onMouseLeave={(e) =>
-                ((e.currentTarget as HTMLElement).style.color = "#70757B")
-              }
-            >
-              {link.label}
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+      <path d="M9 18c-4.51 2-5-2-7-2" />
+    </svg>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
+function YouTubeIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+      <path d="m10 15 5-3-5-3v6Z" />
+    </svg>
+  );
+}
+
+const socialLinks = [
+  { label: "LinkedIn", href: "https://www.linkedin.com", Icon: LinkedInIcon },
+  { label: "GitHub", href: "https://github.com", Icon: GitHubIcon },
+  { label: "Instagram", href: "https://www.instagram.com", Icon: InstagramIcon },
+  { label: "YouTube", href: "https://www.youtube.com", Icon: YouTubeIcon },
+];
+
+export default function Footer() {
+  return (
+    <footer className="w-full border-t border-white/10 bg-[#050606] px-6 sm:px-8 py-14 sm:py-16">
+      <div className="mx-auto max-w-[1260px]">
+        <div className="flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
+          {/* Brand + Location */}
+          <div className="flex flex-col gap-2.5">
+            <Link href="/" className="inline-flex items-center gap-3 w-fit">
+              <div className="relative h-8 w-8 flex-shrink-0">
+                <Image
+                  src="/dhm-logo.png"
+                  alt="DHM Solutions"
+                  fill
+                  sizes="32px"
+                  className="object-contain mix-blend-screen"
+                />
+              </div>
+              <span className="font-display text-[13px] font-semibold tracking-[0.16em] text-[#F5F5F0] uppercase">
+                DHM SOLUTIONS
+              </span>
             </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+            <p className="text-[13px] text-[#8D9090]">
+              Vizianagaram, Andhra Pradesh, India
+            </p>
+          </div>
+
+          {/* Minimal Navigation */}
+          <nav
+            aria-label="Footer Navigation"
+            className="flex flex-wrap items-center gap-x-7 gap-y-3"
+          >
+            {navLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="text-[13px] font-medium text-[#8D9090] transition-colors duration-200 hover:text-[#F5F5F0]"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          {/* Social Icons */}
+          <div className="flex items-center gap-4">
+            {socialLinks.map(({ label, href, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#0D0F0F] text-[#8D9090] transition-all duration-200 hover:border-[#F2B705]/40 hover:text-[#F2B705]"
+              >
+                <Icon />
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Bottom Copyright Line */}
+        <div className="mt-10 border-t border-white/[0.07] pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[12px] text-[#8D9090]/75">
+          <p>© {new Date().getFullYear()} DHM Solutions. All rights reserved.</p>
+          <p className="text-[#8D9090]/60">
+            AI • Software • Automation • Digital Products
+          </p>
+        </div>
+      </div>
+    </footer>
   );
 }

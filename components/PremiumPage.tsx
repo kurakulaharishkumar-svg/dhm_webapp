@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import PageHeroScene from "@/components/PageHeroScene";
+import ScrollAmbientBackground from "@/components/ScrollAmbientBackground";
 
 export default function PremiumPage({
   children,
@@ -33,7 +34,7 @@ export default function PremiumPage({
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8%" }
+      { threshold: 0.08, rootMargin: "0px 0px -6%" }
     );
 
     sections.slice(1).forEach((section) => {
@@ -49,15 +50,11 @@ export default function PremiumPage({
       key={pathname}
       ref={pageRef}
       className="premium-page"
-      initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="premium-ambient" aria-hidden="true">
-        <span className="premium-orb premium-orb-one" />
-        <span className="premium-orb premium-orb-two" />
-        <span className="premium-grid" />
-      </div>
+      <ScrollAmbientBackground />
       {showHeroScene && <PageHeroScene />}
       {children}
     </motion.div>

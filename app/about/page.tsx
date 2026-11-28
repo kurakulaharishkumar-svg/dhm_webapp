@@ -1,18 +1,27 @@
 "use client";
 
-import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import PageWrapper from "@/components/PageWrapper";
 import InnerPageHero from "@/components/InnerPageHero";
-import { TiltCard, GlowCard } from "@/components/TiltCard";
+import { GlowCard } from "@/components/TiltCard";
 import { MagneticButton } from "@/components/MagneticButton";
 import {
-  founders,
+  teamMembers,
   companyValues,
   milestones,
   stats,
 } from "@/lib/data";
+
+const valueTags = [
+  "Impact",
+  "Innovation",
+  "Craft",
+  "Velocity",
+  "Integrity",
+  "Scale",
+];
 
 export default function AboutPage() {
   return (
@@ -181,8 +190,8 @@ export default function AboutPage() {
                   D
                 </div>
                 <div>
-                  <div style={{ fontSize: "13px", fontWeight: 600, color: "#F5F5F5" }}>Devendra Lenka</div>
-                  <div style={{ fontSize: "11px", color: "#70757B" }}>Co-Founder & CTO</div>
+                  <div style={{ fontSize: "13px", fontWeight: 600, color: "#F5F5F0" }}>L. Devendra</div>
+                  <div style={{ fontSize: "11px", color: "#8D9090" }}>Co-Founder & Chairman</div>
                 </div>
               </div>
             </GlowCard>
@@ -190,13 +199,13 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── Values with 3D Tilt ───────────────────────────────────── */}
+      {/* ── Values ───────────────────────────────────────────────── */}
       <section
         style={{
-          background: "#0C1014",
-          padding: "80px 32px",
-          borderTop: "1px solid rgba(255,255,255,0.06)",
-          borderBottom: "1px solid rgba(255,255,255,0.06)",
+          background: "rgba(10, 12, 12, 0.55)",
+          padding: "88px 32px",
+          borderTop: "1px solid rgba(255,255,255,0.07)",
+          borderBottom: "1px solid rgba(255,255,255,0.07)",
         }}
       >
         <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
@@ -212,15 +221,16 @@ export default function AboutPage() {
             </span>
             <h2
               style={{
-                fontSize: "clamp(26px, 2.5vw, 36px)",
-                fontWeight: 800,
-                letterSpacing: "-0.02em",
-                color: "#F5F5F5",
+                fontSize: "clamp(28px, 2.8vw, 38px)",
+                fontWeight: 700,
+                letterSpacing: "-0.025em",
+                color: "#F5F5F0",
               }}
             >
               Our Core Values
             </h2>
           </motion.div>
+
           <div
             style={{
               display: "grid",
@@ -231,148 +241,144 @@ export default function AboutPage() {
           >
             {companyValues.map((value, i) => {
               const Icon = value.icon;
+              const tag = valueTags[i] ?? "Principle";
               return (
-                <TiltCard key={i} delay={i * 0.1}>
-                  <GlowCard style={{ background: "#070A0D", padding: "28px 24px" }}>
-                    <div
-                      style={{
-                        width: "44px",
-                        height: "44px",
-                        background: "rgba(214,161,38,0.10)",
-                        border: "1px solid rgba(214,161,38,0.20)",
-                        borderRadius: "8px",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        marginBottom: "16px",
-                      }}
-                    >
-                      <Icon size={20} color="#D6A126" />
+                <motion.div
+                  key={value.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: i * 0.07,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0D0F0F]/95 p-7 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#F2B705]/40 hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+                >
+                  {/* Top gold sheen on hover */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F2B705]/55 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  />
+
+                  {/* Soft radial corner glow */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full opacity-50 transition-opacity duration-300 group-hover:opacity-100"
+                    style={{
+                      background:
+                        "radial-gradient(circle, rgba(242, 183, 5, 0.07) 0%, transparent 70%)",
+                    }}
+                  />
+
+                  <div>
+                    {/* Header row: Icon + Numbered Domain Tag */}
+                    <div className="relative z-10 mb-6 flex items-center justify-between gap-3">
+                      <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/12 bg-[#050606] text-[#F2B705]/85 transition-all duration-300 group-hover:border-[#F2B705]/45 group-hover:text-[#F2B705] group-hover:shadow-[0_0_20px_rgba(242,183,5,0.22)]">
+                        <Icon size={19} strokeWidth={1.6} />
+                      </div>
+
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#050606]/80 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-[#8D9090] uppercase transition-colors duration-300 group-hover:border-[#F2B705]/25 group-hover:text-[#D99A00]">
+                        <span>0{i + 1}</span>
+                        <span className="text-white/20">/</span>
+                        <span>{tag}</span>
+                      </span>
                     </div>
-                    <h3
-                      style={{
-                        fontSize: "15px",
-                        fontWeight: 700,
-                        color: "#F5F5F5",
-                        marginBottom: "8px",
-                      }}
-                    >
+
+                    <h3 className="relative z-10 font-display text-[19px] font-semibold tracking-[-0.02em] text-[#F5F5F0] mb-2.5 transition-colors duration-200 group-hover:text-[#F2B705]">
                       {value.title}
                     </h3>
-                    <p style={{ fontSize: "13px", color: "#9FA3A8", lineHeight: 1.65 }}>
+
+                    <p className="relative z-10 text-[13.5px] leading-[1.68] text-[#8D9090]">
                       {value.description}
                     </p>
-                  </GlowCard>
-                </TiltCard>
+                  </div>
+
+                  {/* Subtle bottom accent line */}
+                  <div className="relative z-10 mt-6 border-t border-white/[0.06] pt-4 flex items-center justify-between">
+                    <span className="h-[2px] w-7 rounded-full bg-[#F2B705]/45 transition-all duration-300 group-hover:w-14 group-hover:bg-[#F2B705]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-white/15 transition-colors duration-300 group-hover:bg-[#F2B705]" />
+                  </div>
+                </motion.div>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* ── Team with 3D Tilt ─────────────────────────────────────── */}
-      <section id="team" style={{ background: "#070A0D", padding: "80px 32px" }}>
-        <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
+      {/* ── Team Grid with Portraits & Roles ─────────────────────── */}
+      <section id="team" style={{ background: "#050606", padding: "80px 32px" }}>
+        <div style={{ maxWidth: "920px", margin: "0 auto" }}>
           <motion.div
-            style={{ textAlign: "center", marginBottom: "52px" }}
+            style={{ textAlign: "center", marginBottom: "44px" }}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
             <span className="section-label" style={{ display: "block", marginBottom: "10px" }}>
-              The Founders
+              Leadership & Team
             </span>
             <h2
               style={{
-                fontSize: "clamp(26px, 2.5vw, 36px)",
-                fontWeight: 800,
-                letterSpacing: "-0.02em",
-                color: "#F5F5F5",
+                fontSize: "clamp(26px, 2.8vw, 36px)",
+                fontWeight: 700,
+                letterSpacing: "-0.025em",
+                color: "#F5F5F0",
               }}
             >
               Meet the Team Behind DHM
             </h2>
           </motion.div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(3, 1fr)",
-              gap: "24px",
-            }}
-            className="founders-grid"
-          >
-            {founders.map((founder, i) => (
-              <TiltCard key={i} delay={i * 0.12}>
-                <GlowCard style={{ padding: "32px 24px", textAlign: "center" }}>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {teamMembers.map((member, i) => (
+              <motion.div
+                key={member.name}
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.55, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                className="group overflow-hidden rounded-xl border border-white/10 bg-[#0D0F0F] transition-all duration-300 hover:-translate-y-1 hover:border-[#F2B705]/40 hover:shadow-[0_18px_40px_rgba(0,0,0,0.5)]"
+              >
+                {/* Portrait Photo (preserves exact 4:5 portrait framing) */}
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#0A0C0C]">
+                  <Image
+                    src={member.image}
+                    alt={`${member.name} – ${member.role}`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 290px"
+                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
                   <div
-                    style={{
-                      width: "80px",
-                      height: "80px",
-                      borderRadius: "50%",
-                      background: "linear-gradient(135deg, #D6A126 0%, #B8891F 100%)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      margin: "0 auto 18px",
-                      fontSize: "28px",
-                      fontWeight: 800,
-                      color: "#070A0D",
-                      boxShadow: "0 0 24px rgba(214,161,38,0.25)",
-                    }}
-                  >
-                    {founder.name.charAt(0)}
-                  </div>
-                  <h3
-                    style={{
-                      fontSize: "16px",
-                      fontWeight: 700,
-                      color: "#F5F5F5",
-                      marginBottom: "4px",
-                    }}
-                  >
-                    {founder.name}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0F0F] via-transparent to-transparent opacity-75"
+                  />
+                </div>
+
+                {/* Member Info */}
+                <div className="p-5 pt-2.5">
+                  <span className="mb-1.5 inline-block font-mono text-[10px] font-medium tracking-[0.14em] text-[#F2B705] uppercase">
+                    {member.role}
+                  </span>
+                  <h3 className="font-display text-[17.5px] font-semibold tracking-[-0.02em] text-[#F5F5F0] mb-1.5">
+                    {member.name}
                   </h3>
-                  <div
-                    style={{
-                      fontSize: "11px",
-                      color: "#D6A126",
-                      fontWeight: 600,
-                      letterSpacing: "0.08em",
-                      textTransform: "uppercase",
-                      marginBottom: "14px",
-                    }}
-                  >
-                    {founder.role}
-                  </div>
-                  {founder.bio && (
-                    <p
-                      style={{
-                        fontSize: "13px",
-                        color: "#9FA3A8",
-                        lineHeight: 1.65,
-                        marginBottom: "20px",
-                      }}
+                  <p className="text-[12.5px] leading-[1.58] text-[#8D9090] mb-3">
+                    {member.bio}
+                  </p>
+                  {member.email && (
+                    <a
+                      href={`https://mail.google.com/mail/?view=cm&fs=1&to=${member.email}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block border-b border-[#F2B705]/30 pb-0.5 text-[11.5px] text-[#F2B705] transition-colors hover:border-[#F2B705]"
                     >
-                      {founder.bio}
-                    </p>
+                      {member.email}
+                    </a>
                   )}
-                  <a
-                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${founder.email}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      fontSize: "12px",
-                      color: "#D6A126",
-                      textDecoration: "none",
-                      borderBottom: "1px solid rgba(214,161,38,0.3)",
-                      paddingBottom: "1px",
-                    }}
-                  >
-                    {founder.email}
-                  </a>
-                </GlowCard>
-              </TiltCard>
+                </div>
+              </motion.div>
             ))}
           </div>
         </div>

@@ -1,10 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { motion, useSpring, useMotionValue } from "framer-motion";
 
+const emptySubscribe = () => () => {};
+
+function useFinePointerMounted() {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(pointer: fine)").matches,
+    () => false
+  );
+}
+
 export default function CustomCursor() {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useFinePointerMounted();
   const [cursorType, setCursorType] = useState<"default" | "pointer" | "input">("default");
   const [isClicking, setIsClicking] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -19,12 +31,7 @@ export default function CustomCursor() {
   const smoothY = useSpring(mouseY, springConfig);
 
   useEffect(() => {
-    // Only enable on desktop with fine mouse pointer
-    if (typeof window === "undefined" || !window.matchMedia("(pointer: fine)").matches) {
-      return;
-    }
-
-    setMounted(true);
+    if (!mounted) return;
 
     const onMouseMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
@@ -66,7 +73,7 @@ export default function CustomCursor() {
       document.removeEventListener("mouseleave", onMouseLeave);
       document.removeEventListener("mouseenter", onMouseEnter);
     };
-  }, [mouseX, mouseY, isVisible]);
+  }, [mounted, mouseX, mouseY, isVisible]);
 
   if (!mounted) return null;
 
@@ -122,10 +129,10 @@ export default function CustomCursor() {
                 : 30,
             borderColor:
               cursorType === "pointer"
-                ? "rgba(214, 161, 38, 0.8)"
+                ? "rgba(242, 183, 5, 0.8)"
                 : isClicking
-                ? "rgba(214, 161, 38, 0.9)"
-                : "rgba(214, 161, 38, 0.4)",
+                ? "rgba(242, 183, 5, 0.9)"
+                : "rgba(242, 183, 5, 0.4)",
             borderWidth: cursorType === "pointer" ? "1.5px" : "1px",
           }}
           transition={{ type: "spring", stiffness: 420, damping: 28 }}
@@ -158,11 +165,11 @@ export default function CustomCursor() {
         <motion.div
           animate={{
             scale: isClicking ? 0.7 : cursorType === "pointer" ? 1.3 : 1,
-            backgroundColor: cursorType === "pointer" ? "#F5D26E" : "#D6A126",
+            backgroundColor: cursorType === "pointer" ? "#F2B705" : "#D99A00",
             boxShadow:
               cursorType === "pointer"
-                ? "0 0 10px rgba(214, 161, 38, 0.8)"
-                : "0 0 6px rgba(214, 161, 38, 0.5)",
+                ? "0 0 10px rgba(242, 183, 5, 0.75)"
+                : "0 0 6px rgba(242, 183, 5, 0.45)",
           }}
           transition={{ type: "spring", stiffness: 500, damping: 32 }}
           style={{

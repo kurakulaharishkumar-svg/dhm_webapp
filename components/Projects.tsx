@@ -1,258 +1,134 @@
 "use client";
 
-import { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { projects } from "@/lib/data";
+import { motion } from "framer-motion";
+import { selectedWorkProjects } from "@/lib/data";
 
-/* ── Parallax Project Card ───────────────────────────────────────────────── */
-function ProjectCard({
-  project,
-  index,
-}: {
-  project: (typeof projects)[0];
-  index: number;
-}) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ["start end", "end start"],
-  });
-
-  // Subtle parallax depth per card
-  const y = useTransform(
-    scrollYProgress,
-    [0, 0.5, 1],
-    [index % 2 === 0 ? 30 : -30, 0, index % 2 === 0 ? -15 : 15]
-  );
-  const imgScale = useTransform(scrollYProgress, [0, 0.5], [1.1, 1]);
-
-  return (
-    <motion.div
-      ref={cardRef}
-      style={{ y }}
-      initial={{ opacity: 0, x: index === 0 ? -40 : 40, rotateY: index === 0 ? -3 : 3 }}
-      whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.7, delay: index * 0.15, ease: "easeOut" }}
-    >
-      <div
-        className="group flex overflow-hidden"
-        style={{
-          background: "#0C1014",
-          border: "1px solid rgba(255,255,255,0.08)",
-          borderRadius: "8px",
-          minHeight: "130px",
-          transition:
-            "border-color 0.25s, box-shadow 0.25s, transform 0.25s",
-          cursor: "pointer",
-          perspective: "800px",
-        }}
-        onMouseEnter={(e) => {
-          const el = e.currentTarget;
-          el.style.borderColor = "rgba(214,161,38,0.30)";
-          el.style.boxShadow =
-            "0 8px 36px rgba(214,161,38,0.09), 0 0 0 1px rgba(214,161,38,0.15)";
-          el.style.transform =
-            "translateY(-3px) rotateX(1deg) rotateY(-0.5deg)";
-        }}
-        onMouseLeave={(e) => {
-          const el = e.currentTarget;
-          el.style.borderColor = "rgba(255,255,255,0.08)";
-          el.style.boxShadow = "none";
-          el.style.transform = "translateY(0) rotateX(0) rotateY(0)";
-        }}
-      >
-        {/* Project image */}
-        <div
-          className="relative overflow-hidden flex-shrink-0"
-          style={{ width: "190px" }}
-        >
-          <motion.div
-            className="relative w-full h-full"
-            style={{ scale: imgScale }}
-          >
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              className="object-cover object-top transition-transform duration-700 group-hover:scale-110"
-              sizes="190px"
-            />
-          </motion.div>
-          {/* Right-edge fade */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                "linear-gradient(to right, transparent 60%, #0C1014 100%)",
-            }}
-          />
-          {/* Shimmer overlay on hover */}
-          <div
-            className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100"
-            style={{
-              background:
-                "linear-gradient(120deg, transparent 30%, rgba(214,161,38,0.06) 50%, transparent 70%)",
-              transition: "opacity 0.4s",
-              animation: "shimmerSweep 2s ease-in-out infinite",
-            }}
-          />
-          {/* Tag badge */}
-          <motion.div
-            className="absolute top-2 left-2 z-10"
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.3 + index * 0.1 }}
-            style={{
-              background: "rgba(214,161,38,0.15)",
-              border: "1px solid rgba(214,161,38,0.30)",
-              borderRadius: "3px",
-              padding: "2px 7px",
-              fontSize: "9px",
-              fontWeight: 600,
-              color: "#D6A126",
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-            }}
-          >
-            {project.tag}
-          </motion.div>
-        </div>
-
-        {/* Text content */}
-        <div
-          className="flex flex-col justify-center flex-1"
-          style={{ padding: "16px 20px" }}
-        >
-          <h3
-            className="font-semibold mb-2"
-            style={{
-              fontSize: "14px",
-              color: "#F5F5F5",
-              lineHeight: 1.35,
-              letterSpacing: "-0.005em",
-            }}
-          >
-            {project.title}
-          </h3>
-          <p
-            style={{
-              fontSize: "12px",
-              color: "#70757B",
-              lineHeight: 1.62,
-              marginBottom: "14px",
-            }}
-          >
-            {project.description}
-          </p>
-          <Link
-            href={project.link}
-            className="inline-flex items-center gap-1.5 font-medium group/link"
-            style={{ fontSize: "12px", color: "#D6A126" }}
-          >
-            View Case Study
-            <ArrowRight
-              size={12}
-              style={{ transition: "transform 0.2s" }}
-              className="group-hover/link:translate-x-1"
-            />
-          </Link>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
-/* ── Main Projects ───────────────────────────────────────────────────────── */
 export default function Projects() {
-  const headingRef = useRef<HTMLDivElement>(null);
-
   return (
-    <section style={{ background: "#070A0D", padding: "8px 32px 44px" }}>
-      <div className="mx-auto" style={{ maxWidth: "1260px" }}>
-        {/* Section header */}
-        <div ref={headingRef} className="flex items-end justify-between mb-5">
+    <section
+      id="work"
+      className="w-full border-t border-white/[0.07] bg-[#0A0C0C]/55 py-24 sm:py-28 px-6 sm:px-8"
+    >
+      <div className="mx-auto max-w-[1260px]">
+        {/* Section Header */}
+        <div className="mb-12 sm:mb-14 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <motion.p
-              className="section-label mb-1.5"
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 0.5 }}
+              className="section-label mb-4"
             >
-              OUR WORK
+              Selected Work
             </motion.p>
             <motion.h2
-              className="font-bold"
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              style={{
-                fontSize: "clamp(22px, 3vw, 32px)",
-                color: "#F5F5F5",
-                letterSpacing: "-0.02em",
-                lineHeight: 1.2,
-              }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.6, delay: 0.08 }}
+              className="font-display text-[32px] sm:text-[42px] md:text-[48px] font-semibold tracking-[-0.03em] leading-[1.08] text-[#F5F5F0]"
             >
-              Featured Projects
+              Projects that solve real problems.
             </motion.h2>
           </div>
+
           <motion.div
-            initial={{ opacity: 0, x: 16 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.5, delay: 0.16 }}
           >
             <Link
               href="/portfolio"
-              className="hidden sm:flex items-center gap-2 font-medium mb-1 gold-link"
-              style={{ fontSize: "13px", color: "#D6A126" }}
+              className="group inline-flex items-center gap-2 text-[13px] font-medium text-[#8D9090] transition-colors hover:text-[#F2B705]"
             >
-              View All Projects
-              <ArrowRight size={13} />
+              <span>View All Projects</span>
+              <ArrowRight
+                size={14}
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              />
             </Link>
           </motion.div>
         </div>
 
-        {/* 2-column project cards */}
-        <div
-          className="grid grid-cols-1 lg:grid-cols-2"
-          style={{ gap: "10px" }}
-        >
-          {projects.map((project, i) => (
-            <ProjectCard key={project.title} project={project} index={i} />
+        {/* 4 Normal-Sized Showcase Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {selectedWorkProjects.map((project, index) => (
+            <motion.div
+              key={project.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.55,
+                delay: index * 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              <Link
+                href={project.link}
+                className="group flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-[#0D0F0F]/95 transition-all duration-300 hover:-translate-y-1 hover:border-[#F2B705]/40 hover:shadow-[0_20px_48px_rgba(0,0,0,0.5)]"
+              >
+                {/* Compact Visual Frame */}
+                <div className="relative h-[180px] w-full overflow-hidden bg-[#050606]">
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
+                    className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0F0F] via-transparent to-transparent opacity-80"
+                  />
+                </div>
+
+                {/* Card Copy */}
+                <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                  <div>
+                    <div className="mb-3 flex flex-wrap items-center gap-1.5 font-mono text-[10px] tracking-[0.06em] text-[#D99A00] uppercase">
+                      {project.technologies?.map((tech, techIdx) => (
+                        <span key={tech} className="inline-flex items-center gap-1.5">
+                          {techIdx > 0 && (
+                            <span className="text-white/25">/</span>
+                          )}
+                          <span>{tech}</span>
+                        </span>
+                      ))}
+                    </div>
+
+                    <h3 className="font-display text-[18px] font-semibold tracking-[-0.02em] leading-[1.28] text-[#F5F5F0] mb-2 transition-colors duration-300 group-hover:text-[#F2B705]">
+                      {project.title}
+                    </h3>
+
+                    <p className="text-[13.5px] leading-[1.6] text-[#8D9090] line-clamp-2">
+                      {project.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex items-center justify-between border-t border-white/[0.07] pt-3.5">
+                    <span className="text-[12px] font-medium text-[#8D9090] transition-colors group-hover:text-[#F5F5F0]">
+                      Case Study
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[#F2B705]">
+                      <span>Explore</span>
+                      <ArrowRight
+                        size={13}
+                        className="transition-transform duration-300 group-hover:translate-x-1"
+                      />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            </motion.div>
           ))}
         </div>
-
-        {/* Mobile view all */}
-        <motion.div
-          className="sm:hidden text-center mt-4"
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-        >
-          <Link
-            href="/portfolio"
-            className="inline-flex items-center gap-1.5 gold-link"
-            style={{ fontSize: "13px", color: "#D6A126" }}
-          >
-            View All Projects <ArrowRight size={13} />
-          </Link>
-        </motion.div>
       </div>
-
-      <style>{`
-        @keyframes shimmerSweep {
-          0% { transform: translateX(-100%); }
-          100% { transform: translateX(200%); }
-        }
-      `}</style>
     </section>
   );
 }

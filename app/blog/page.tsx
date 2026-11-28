@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, Calendar, Clock, User } from "lucide-react";
 import PageWrapper from "@/components/PageWrapper";
@@ -136,36 +137,66 @@ export default function BlogPage() {
                           Read Article <ArrowRight size={13} />
                         </span>
                       </div>
-                      {/* Decorative graphic panel */}
+                      {/* Featured post image panel */}
                       <div
                         style={{
-                          background: "linear-gradient(135deg, #0C1014 0%, #131A21 100%)",
-                          borderLeft: "1px solid rgba(255,255,255,0.05)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
                           position: "relative",
+                          borderLeft: "1px solid rgba(255,255,255,0.05)",
+                          overflow: "hidden",
+                          minHeight: "260px",
                         }}
                       >
+                        {blogPosts[0].image ? (
+                          <Image
+                            src={blogPosts[0].image}
+                            alt={blogPosts[0].title}
+                            fill
+                            style={{ objectFit: "cover", opacity: 0.85 }}
+                            sizes="360px"
+                          />
+                        ) : (
+                          <>
+                            <div
+                              style={{
+                                position: "absolute",
+                                inset: 0,
+                                background: "linear-gradient(135deg, #0C1014 0%, #131A21 100%)",
+                              }}
+                            />
+                            <div
+                              style={{
+                                position: "absolute",
+                                inset: 0,
+                                background:
+                                  "radial-gradient(ellipse at 50% 50%, rgba(214,161,38,0.08) 0%, transparent 70%)",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                              }}
+                            >
+                              <span
+                                style={{
+                                  fontSize: "96px",
+                                  fontWeight: 900,
+                                  color: "rgba(214,161,38,0.12)",
+                                  letterSpacing: "-0.05em",
+                                  lineHeight: 1,
+                                }}
+                              >
+                                {blogPosts[0].title.charAt(0)}
+                              </span>
+                            </div>
+                          </>
+                        )}
+                        {/* subtle gradient overlay at bottom */}
                         <div
                           style={{
                             position: "absolute",
                             inset: 0,
                             background:
-                              "radial-gradient(ellipse at 50% 50%, rgba(214,161,38,0.08) 0%, transparent 70%)",
+                              "linear-gradient(to top, rgba(7,10,13,0.45) 0%, transparent 60%)",
                           }}
                         />
-                        <span
-                          style={{
-                            fontSize: "96px",
-                            fontWeight: 900,
-                            color: "rgba(214,161,38,0.12)",
-                            letterSpacing: "-0.05em",
-                            lineHeight: 1,
-                          }}
-                        >
-                          {blogPosts[0].title.charAt(0)}
-                        </span>
                       </div>
                     </div>
                   </GlowCard>
@@ -191,35 +222,64 @@ export default function BlogPage() {
               >
                 <TiltCard delay={i * 0.1}>
                   <GlowCard style={{ padding: 0, overflow: "hidden" }}>
-                    {/* Top accent */}
+                    {/* Top image / accent */}
                     <div
                       style={{
-                        height: "120px",
-                        background: "linear-gradient(135deg, #0C1014 0%, #131A21 100%)",
-                        borderBottom: "1px solid rgba(255,255,255,0.05)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
+                        height: "160px",
                         position: "relative",
+                        overflow: "hidden",
+                        borderBottom: "1px solid rgba(255,255,255,0.05)",
                       }}
                     >
+                      {post.image ? (
+                        <Image
+                          src={post.image}
+                          alt={post.title}
+                          fill
+                          style={{ objectFit: "cover", opacity: 0.85 }}
+                          sizes="(max-width: 900px) 50vw, 33vw"
+                        />
+                      ) : (
+                        <>
+                          <div
+                            style={{
+                              position: "absolute",
+                              inset: 0,
+                              background: "linear-gradient(135deg, #0C1014 0%, #131A21 100%)",
+                            }}
+                          />
+                          <div
+                            style={{
+                              position: "absolute",
+                              inset: 0,
+                              background:
+                                "radial-gradient(circle at 50% 50%, rgba(214,161,38,0.07) 0%, transparent 70%)",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                            }}
+                          >
+                            <span
+                              style={{
+                                fontSize: "52px",
+                                fontWeight: 900,
+                                color: "rgba(214,161,38,0.14)",
+                              }}
+                            >
+                              {post.title.charAt(0)}
+                            </span>
+                          </div>
+                        </>
+                      )}
+                      {/* subtle gradient overlay */}
                       <div
                         style={{
                           position: "absolute",
                           inset: 0,
                           background:
-                            "radial-gradient(circle at 50% 50%, rgba(214,161,38,0.07) 0%, transparent 70%)",
+                            "linear-gradient(to top, rgba(7,10,13,0.55) 0%, transparent 60%)",
                         }}
                       />
-                      <span
-                        style={{
-                          fontSize: "52px",
-                          fontWeight: 900,
-                          color: "rgba(214,161,38,0.14)",
-                        }}
-                      >
-                        {post.title.charAt(0)}
-                      </span>
                     </div>
                     <div style={{ padding: "22px" }}>
                       <span

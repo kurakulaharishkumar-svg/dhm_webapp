@@ -21,6 +21,11 @@ import {
   Zap,
   Shield,
   TrendingUp,
+  Cpu,
+  Layers,
+  Code2,
+  Compass,
+  CheckCircle2,
   type LucideIcon,
 } from "lucide-react";
 
@@ -34,12 +39,11 @@ export interface NavLink {
 
 export const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Services", href: "/services", hasDropdown: true },
-  { label: "Portfolio", href: "/portfolio" },
-  { label: "Case Studies", href: "/case-studies" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/portfolio" },
+  { label: "Insights", href: "/blog" },
+  { label: "Contact", href: "/contact" },
 ];
 
 // ─── Stats ────────────────────────────────────────────────────────────────────
@@ -51,10 +55,112 @@ export interface Stat {
 }
 
 export const stats: Stat[] = [
-  { value: "10+", label: "Services", icon: Briefcase },
-  { value: "6+", label: "Flagship Projects", icon: Trophy },
-  { value: "100%", label: "Client Focused", icon: Users },
-  { value: "3", label: "Founders", icon: Users },
+  { value: "10+", label: "Solutions Delivered", icon: Briefcase },
+  { value: "06+", label: "Flagship Projects", icon: Trophy },
+  { value: "100%", label: "Client Commitment", icon: CheckCircle2 },
+  { value: "06", label: "Current Members", icon: Users },
+];
+
+// ─── Landing Services (4 Core Pillars) ────────────────────────────────────────
+
+export interface HomeService {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  highlights: string[];
+  icon: LucideIcon;
+  href: string;
+}
+
+export const homeServices: HomeService[] = [
+  {
+    id: "ai",
+    title: "AI & Automation",
+    category: "Intelligent Systems",
+    description:
+      "Intelligent systems that automate repetitive business operations.",
+    highlights: [
+      "Custom LLM & AI agents",
+      "Autonomous workflow pipelines",
+      "Document & data extraction",
+    ],
+    icon: Cpu,
+    href: "/services#ai",
+  },
+  {
+    id: "digital-products",
+    title: "Digital Products",
+    category: "Web & Platforms",
+    description:
+      "Web platforms and applications designed for real business needs.",
+    highlights: [
+      "Next.js & React web apps",
+      "Cross-platform mobile apps",
+      "Conversion-focused UI/UX",
+    ],
+    icon: Layers,
+    href: "/services#web",
+  },
+  {
+    id: "software-solutions",
+    title: "Software Solutions",
+    category: "Core Engineering",
+    description:
+      "Scalable and reliable software built for performance and growth.",
+    highlights: [
+      "Cloud-native architecture",
+      "Real-time APIs & telemetry",
+      "Enterprise-grade security",
+    ],
+    icon: Code2,
+    href: "/services#cloud",
+  },
+  {
+    id: "digital-transformation",
+    title: "Digital Transformation",
+    category: "Modernization",
+    description:
+      "Helping businesses modernize the way they operate.",
+    highlights: [
+      "Legacy system upgrades",
+      "Process & ERP digitization",
+      "Technical strategy & scaling",
+    ],
+    icon: Compass,
+    href: "/services#design",
+  },
+];
+
+// ─── Landing Process Stages ───────────────────────────────────────────────────
+
+export interface LandingProcessStage {
+  step: string;
+  title: string;
+  description: string;
+}
+
+export const landingProcessStages: LandingProcessStage[] = [
+  {
+    step: "01",
+    title: "Discover",
+    description: "Understand the business problem and opportunity.",
+  },
+  {
+    step: "02",
+    title: "Design",
+    description: "Design the right solution and experience.",
+  },
+  {
+    step: "03",
+    title: "Build",
+    description: "Develop and integrate the technology.",
+  },
+  {
+    step: "04",
+    title: "Scale",
+    description: "Deploy, optimize and continuously improve.",
+  },
 ];
 
 // ─── Services ────────────────────────────────────────────────────────────────
@@ -285,9 +391,46 @@ export interface Project {
   image: string;
   link: string;
   tag: string;
+  technologies?: string[];
 }
 
+export const selectedWorkProjects: Project[] = [
+  {
+    title: "Smart Traffic Management System",
+    description: "AI-powered traffic monitoring and emergency response.",
+    image: "/images/project-traffic.jpg",
+    link: "/case-studies/smart-traffic-management",
+    tag: "AI & Infrastructure",
+    technologies: ["Computer Vision", "AI", "Cloud"],
+  },
+  {
+    title: "InternShield",
+    description: "AI-powered internship verification platform.",
+    image: "/images/project-internshield.jpg",
+    link: "/case-studies/internshield",
+    tag: "Trust & Verification",
+    technologies: ["AI", "NLP", "Web App"],
+  },
+  {
+    title: "Synapse AI Intelligence",
+    description: "Autonomous support triage and real-time sentiment analytics.",
+    image: "/images/project-ai-crm.jpg",
+    link: "/case-studies/ai-customer-intelligence",
+    tag: "AI & Automation",
+    technologies: ["LLM", "RAG", "Next.js"],
+  },
+  {
+    title: "LogisTrack Fleet Engine",
+    description: "Real-time IoT fleet telemetry and dynamic route optimization.",
+    image: "/images/project-logistics.jpg",
+    link: "/case-studies/fleet-logistics-tracker",
+    tag: "Cloud & IoT",
+    technologies: ["IoT", "Cloud", "Telemetry"],
+  },
+];
+
 export const projects: Project[] = [
+  ...selectedWorkProjects,
   {
     title: "School Management System",
     description:
@@ -355,6 +498,46 @@ export interface CaseStudy {
 }
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: "smart-traffic-management",
+    title: "Smart Traffic Management System",
+    subtitle: "AI-powered traffic monitoring, signal optimization, and emergency vehicle corridor response.",
+    tag: "Computer Vision / AI / Cloud",
+    image: "/images/project-traffic.jpg",
+    client: "Smart Mobility Initiative",
+    duration: "16 Weeks",
+    challenge:
+      "Urban intersections suffer from static signal timings and blind congestion bottlenecks, delaying emergency vehicles during critical golden-hour response windows and increasing overall commuter emissions.",
+    solution:
+      "We engineered a real-time computer vision pipeline using edge inference and cloud telemetry to analyze live intersection density, dynamically adjust signal phases, and automatically clear green-wave corridors for ambulances and emergency responders.",
+    results: [
+      "38% faster emergency vehicle corridor clearance across monitored intersections",
+      "Real-time multi-lane vehicle classification and queue density telemetry",
+      "24% reduction in peak-hour intersection idle times",
+      "Automated incident detection alerts dispatched in under 2 seconds",
+    ],
+    techStack: ["Computer Vision", "Python / PyTorch", "Edge AI", "Next.js", "Cloud Telemetry", "WebSockets"],
+  },
+  {
+    slug: "internshield",
+    title: "InternShield",
+    subtitle: "AI-powered internship verification platform protecting students and institutions from fraudulent offers.",
+    tag: "AI / NLP / Web App",
+    image: "/images/project-internshield.jpg",
+    client: "EdTech & Academic Partners",
+    duration: "12 Weeks",
+    challenge:
+      "Students and placement cells increasingly face deceptive internship offers, unverified stipends, and spoofed corporate domains, resulting in wasted effort, data exposure, and reputational risk.",
+    solution:
+      "We built InternShield — an NLP and domain-intelligence verification engine that cross-checks offer letters, analyzes language anomalies, validates corporate registry signatures, and issues cryptographically verifiable trust reports in seconds.",
+    results: [
+      "96%+ accuracy flagging fraudulent and spoofed internship listings",
+      "Under 3-second automated document and domain risk scoring",
+      "Unified verification portal adopted by academic placement coordinators",
+      "Cryptographic audit trail for verified student placement records",
+    ],
+    techStack: ["AI / NLP", "Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Document OCR"],
+  },
   {
     slug: "school-management",
     title: "School Management System",
@@ -490,7 +673,7 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-// ─── Founders ────────────────────────────────────────────────────────────────
+// ─── Founders & Team ──────────────────────────────────────────────────────────
 
 export interface Founder {
   name: string;
@@ -504,31 +687,81 @@ export interface Founder {
 
 export const founders: Founder[] = [
   {
-    name: "Devendra Lenka",
-    role: "Co-Founder & CTO",
-    image: "/images/founder-devendra-v2.png",
+    name: "L. Devendra",
+    role: "Co-Founder & Chairman",
+    image: "/images/team-devendra.jpg",
     linkedin: "#",
     github: "#",
     email: "devendralenka26@gmail.com",
-    bio: "Full-stack engineer with a passion for scalable architecture and clean code. Devendra leads all engineering decisions and technical strategy at DHM Solutions.",
+    bio: "Guides overall vision, technical architecture, and strategic growth at DHM Solutions.",
   },
   {
-    name: "Harish Kumar",
-    role: "Co-Founder & Creative Head",
-    image: "/images/founder-harish-v2.png",
-    linkedin: "#",
-    github: "#",
-    email: "kurakulaharishkumar@gmail.com",
-    bio: "UI/UX designer and front-end developer who believes great design is invisible. Harish owns the visual identity and product experience at DHM Solutions.",
-  },
-  {
-    name: "Meghnadh",
-    role: "Co-Founder & COO",
-    image: "/images/founder-meghnadh-v2.png",
+    name: "P. Meghanadh",
+    role: "Co-Founder & CEO",
+    image: "/images/team-meghanadh.jpg",
     linkedin: "#",
     github: "#",
     email: "meghanadhpotupureddi2006@gmail.com",
-    bio: "Operations strategist and client success champion. Meghnadh ensures every project is delivered on time, within scope, and beyond expectations.",
+    bio: "Leads executive execution, client partnerships, and business operations across projects.",
+  },
+  {
+    name: "K. Harish Kumar",
+    role: "Co-Founder & CTO",
+    image: "/images/team-harish-v2.jpg",
+    linkedin: "#",
+    github: "#",
+    email: "kurakulaharishkumar@gmail.com",
+    bio: "Oversees engineering standards, AI systems architecture, and product delivery.",
+  },
+];
+
+export interface TeamMember {
+  name: string;
+  role: string;
+  image: string;
+  email?: string;
+  bio: string;
+}
+
+export const teamMembers: TeamMember[] = [
+  {
+    name: "L. Devendra",
+    role: "Co-Founder & Chairman",
+    image: "/images/team-devendra.jpg",
+    email: "devendralenka26@gmail.com",
+    bio: "Guides company vision, long-term strategy, and technical direction across DHM Solutions.",
+  },
+  {
+    name: "P. Meghanadh",
+    role: "Co-Founder & CEO",
+    image: "/images/team-meghanadh.jpg",
+    email: "meghanadhpotupureddi2006@gmail.com",
+    bio: "Leads executive strategy, client partnerships, and end-to-end delivery excellence.",
+  },
+  {
+    name: "K. Harish Kumar",
+    role: "Co-Founder & CTO",
+    image: "/images/team-harish-v2.jpg",
+    email: "kurakulaharishkumar@gmail.com",
+    bio: "Architects scalable software systems, AI integrations, and modern product experiences.",
+  },
+  {
+    name: "P. Venkatesh",
+    role: "CCO",
+    image: "/images/team-venkatesh.jpg",
+    bio: "Drives client communication, stakeholder alignment, and commercial relationship growth.",
+  },
+  {
+    name: "J. Kumar",
+    role: "Finance Manager",
+    image: "/images/team-kumar-v2.jpg",
+    bio: "Manages financial planning, budgeting, and sustainable resource allocation across engagements.",
+  },
+  {
+    name: "S. Nirmal Nanda",
+    role: "CMO",
+    image: "/images/team-nirmal.jpg",
+    bio: "Leads brand positioning, digital outreach, and market growth initiatives for DHM Solutions.",
   },
 ];
 
@@ -644,6 +877,7 @@ export const blogPosts: BlogPost[] = [
     author: "Harish Kumar",
     date: "2026-07-15",
     readTime: "5 min read",
+    image: "/images/blog-modern-website.jpg",
     content: `## The Hidden Cost of an Outdated Website
 
 In 2026, your website is your storefront, your salesperson, and your first impression — all at once. Yet many businesses still run on websites that were built years ago, load slowly on mobile, and fail to convert visitors into customers.
@@ -686,6 +920,7 @@ If your website was built more than 2 years ago, it's likely holding your busine
     author: "Devendra Lenka",
     date: "2026-06-28",
     readTime: "6 min read",
+    image: "/images/blog-ai-automation.jpg",
     content: `## AI Has Crossed the Threshold for SMBs
 
 Three years ago, deploying AI for a small business meant a significant investment in data science talent and infrastructure. Today, with APIs like OpenAI, Gemini, and Claude, any business with a developer can integrate powerful AI capabilities in weeks.
@@ -725,6 +960,7 @@ The best approach is to identify your biggest time-wasters. Where are your team 
     author: "Devendra Lenka",
     date: "2026-05-10",
     readTime: "7 min read",
+    image: "/images/blog-mobile-frameworks.jpg",
     content: `## The Cross-Platform Mobile Landscape in 2026
 
 Cross-platform mobile development has matured significantly. Both React Native and Flutter are production-ready, widely adopted, and backed by major tech companies (Meta and Google, respectively). So how do you choose?
@@ -772,6 +1008,7 @@ Need help deciding? [Let's talk](/contact).`,
     author: "Harish Kumar",
     date: "2026-04-22",
     readTime: "5 min read",
+    image: "/images/blog-branding-identity.jpg",
     content: `## Your Logo is Just the Beginning
 
 Many founders think branding means designing a logo. It doesn't. Your brand is the sum total of what people think and feel when they encounter your company — your visual identity, your voice, your values, and your product experience.

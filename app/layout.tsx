@@ -1,15 +1,8 @@
 import type { Metadata } from "next";
-import { DM_Sans, Libre_Bodoni } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import "./globals.css";
 import MotionProvider from "@/components/MotionProvider";
 import CustomCursor from "@/components/CustomCursor";
-
-const libreBodoni = Libre_Bodoni({
-  subsets: ["latin"],
-  weight: "variable",
-  variable: "--font-libre-bodoni",
-  display: "swap",
-});
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -18,24 +11,24 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "DHM Solutions – Building Intelligent Digital Solutions",
+  title: "DHM Solutions – Building Intelligent Digital Experiences",
   description:
-    "DHM Solutions helps startups and businesses grow with modern websites, applications and smart software solutions that drive real results.",
+    "DHM Solutions designs AI-powered software, websites, automation systems, and digital products that help ambitious businesses move faster.",
   keywords: [
+    "AI software",
+    "automation",
+    "digital products",
     "web development",
-    "mobile app development",
-    "AI automation",
-    "cloud solutions",
-    "digital agency",
+    "custom software solutions",
     "Vizianagaram",
     "Andhra Pradesh",
     "India",
   ],
   authors: [{ name: "DHM Solutions" }],
   openGraph: {
-    title: "DHM Solutions – Building Intelligent Digital Solutions",
+    title: "DHM Solutions – Building Intelligent Digital Experiences",
     description:
-      "We help startups and businesses grow with modern websites, applications and smart software solutions.",
+      "We design AI-powered software, websites and digital solutions that help ambitious businesses move faster.",
     type: "website",
     locale: "en_IN",
   },
@@ -47,8 +40,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`h-full ${libreBodoni.variable} ${dmSans.variable}`}>
-      <body className="min-h-full flex flex-col antialiased">
+    <html lang="en" className={`h-full ${dmSans.variable}`}>
+      <body className="min-h-full flex flex-col antialiased bg-[#050606] text-[#F5F5F0]">
         <CustomCursor />
         <MotionProvider>{children}</MotionProvider>
       </body>
